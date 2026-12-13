@@ -6,9 +6,8 @@
   --color-paper: #f7f7f5;
   --color-ink: #111111;
   --color-stone: #e6e6e3;
-  --color-wash: #edede9;
-  --color-line: #d4d4cf;
-  --color-mute: #595954;
+  --color-line: #d9d9d6;
+  --color-mute: #6b6b68;
   --font-sans: 'Inter', 'Noto Sans JP', system-ui, sans-serif;
 }
 
@@ -22,18 +21,6 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: 'palt';
-}
-
-.shell {
-  width: min(calc(100% - 2.5rem), 72rem);
-  margin-inline: auto;
-}
-
-.section-title {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
 }
 
 ::selection {
@@ -61,10 +48,6 @@ details[open] .accordion-icon {
 :focus-visible {
   outline: 1px solid var(--color-ink);
   outline-offset: 3px;
-}
-
-#notice a:focus-visible {
-  outline-color: white;
 }
 
 @media (prefers-reduced-motion: reduce) {

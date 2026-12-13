@@ -1,6 +1,4 @@
 import {
-  lineupTee,
-  lineupBeanie,
   teeFront,
   teeBack,
   beanieBlack,
@@ -9,12 +7,17 @@ import {
   beanieGrayModel,
 } from './lineup-images'
 
-export const CATEGORIES = ['T-shirts', 'Headwear'] as const
+export const CATEGORIES = ['T-shirts', 'Headwear', 'Outerwear', 'Tops', 'Bottoms', 'Knitwear', 'Accessories'] as const
 export type Category = (typeof CATEGORIES)[number]
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   'T-shirts': 'Tシャツ',
   Headwear: '帽子',
+  Outerwear: 'アウター',
+  Tops: 'トップス',
+  Bottoms: 'ボトムス',
+  Knitwear: 'ニット',
+  Accessories: 'アクセサリー',
 }
 
 export type Product = {
@@ -23,9 +26,9 @@ export type Product = {
   nameJa: string
   category: Category
   description: string
-  colors: string[]
-  cover: { src: string; alt: string }
-  images: { src: string; label: string; alt: string }[]
+  colors: { name: string; hex: string }[]
+  images: string[]
+  isNew?: boolean
 }
 
 export const FIRST_DROP: Product = {
@@ -33,13 +36,10 @@ export const FIRST_DROP: Product = {
   name: 'FOCUS Logo Tee',
   nameJa: 'FOCUS ロゴTシャツ',
   category: 'T-shirts',
-  description: 'ブラックのボディに白のグラフィック。正面にはFOCUSの文字、背面の裾には照準をかたどったシンボルを配した一枚です。',
-  colors: ['ブラック'],
-  cover: { src: lineupTee, alt: 'ブラックのFOCUS ロゴTシャツの表面と背面' },
-  images: [
-    { src: teeFront, label: '表面', alt: '表面に白いFOCUSロゴを配した黒のTシャツ' },
-    { src: teeBack, label: '背面', alt: '背面の裾に白いターゲットマークを配した黒のTシャツ' },
-  ],
+  description: 'フロントにFOCUSのロゴ、バックの裾にシンボルマークを大きく配したTシャツ。シンプルなブラックに白のグラフィックが映える、ブランドを象徴する一枚です。',
+  colors: [{ name: 'Black', hex: '#111111' }],
+  images: [teeFront, teeBack],
+  isNew: true,
 }
 
 export const PRODUCTS: Product[] = [
@@ -49,14 +49,12 @@ export const PRODUCTS: Product[] = [
     name: 'FOCUS Target Beanie',
     nameJa: 'FOCUS ターゲット ビーニー',
     category: 'Headwear',
-    description: 'FOCUSのシンボルを大きくあしらったニットビーニー。ブラックとグレーのデザインをご覧いただけます。',
-    colors: ['ブラック', 'グレー'],
-    cover: { src: lineupBeanie, alt: 'ブラックとグレーのFOCUS ターゲット ビーニー' },
-    images: [
-      { src: beanieBlack, label: 'ブラック', alt: 'ブラックのビーニーのデザイン' },
-      { src: beanieGray, label: 'グレー', alt: 'グレーのビーニーのデザイン' },
-      { src: beanieBlackModel, label: 'ブラック着用', alt: 'ブラックのビーニーの着用イメージ' },
-      { src: beanieGrayModel, label: 'グレー着用', alt: 'グレーのビーニーの着用イメージ' },
+    description: 'シンボルマークのターゲットモチーフを大きくあしらったニットビーニー。ブラックとグレーのデザインをご覧いただけます。',
+    colors: [
+      { name: 'Black', hex: '#111111' },
+      { name: 'Gray', hex: '#a9a9a7' },
     ],
+    images: [beanieBlack, beanieGray, beanieBlackModel, beanieGrayModel],
+    isNew: true,
   },
 ]
