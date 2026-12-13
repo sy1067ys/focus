@@ -6,7 +6,7 @@ import path from 'node:path'
 // サイト設定（以前は ./.figma/make/site.json から読み込んでいた内容をここに直接記載）
 const siteConfiguration: FigmaSiteConfiguration = {
   title: 'FOCUS',
-  description: '余計なものを削ぎ落とし、一着に集中する。東京発のアパレルブランド FOCUS の公式オンラインストア。',
+  description: '人生に集点を。アパレルブランド FOCUS の公式サイト。FOCUS ロゴTシャツや発売情報をご覧いただけます。',
   language: 'ja',
   robots: {
     index: false, // 検索エンジンに表示させたい場合は true に変更
