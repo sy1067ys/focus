@@ -111,6 +111,11 @@ function saleStatus(product: Product) {
   return SHOP.order ? '販売ページ公開中' : '発売準備中'
 }
 
+function catalogLabel(product: Product) {
+  const priceYen = product.id === FIRST_DROP.id ? SHOP.order?.priceYen : undefined
+  return priceYen === undefined ? saleStatus(product) : yen(priceYen)
+}
+
 function Linkify({ text }: { text: string }) {
   return (
     <>
@@ -371,7 +376,7 @@ function ProductCard({ product }: { product: Product }) {
           <p className="leading-snug">{product.name}</p>
           <p className="mt-0.5 text-[12px] text-mute">{product.nameJa}</p>
         </div>
-        <p className="shrink-0 tabular-nums">{saleStatus(product)}</p>
+        <p className="shrink-0 tabular-nums">{catalogLabel(product)}</p>
       </div>
     </a>
   )
@@ -467,7 +472,8 @@ function ProductPage({ id }: { id: string }) {
             <h1 className="mt-3 text-[26px] font-light leading-tight tracking-[-0.01em] md:text-[32px]">{product.name}</h1>
             <p className="mt-1 text-[13px] text-mute">{product.nameJa}</p>
             <p className="mt-5 text-[18px] tabular-nums">
-              {saleStatus(product)}
+              {catalogLabel(product)}
+              {order?.priceYen !== undefined && <span className="ml-2 text-[11px] text-mute">（税込）</span>}
             </p>
 
             {/* カラー */}
@@ -513,7 +519,12 @@ function ProductPage({ id }: { id: string }) {
             ) : (
               <p className="mt-8 border border-line px-4 py-4 text-center text-[13px] tracking-[0.1em] text-mute">販売の詳細はこのサイトでお知らせします。</p>
             )}
-            {order && <p className="mt-3 text-[11px] text-mute">税込価格・送料・発送予定は販売ページでご確認ください。</p>}
+            {order && (
+              <div className="mt-3 space-y-2 text-[11px] leading-relaxed text-mute">
+                <p>{order.shippingNote || '税込価格・送料・発送予定は販売ページでご確認ください。'}</p>
+                <a href={order.legalUrl} rel="noreferrer" className="text-ink underline underline-offset-4">特定商取引法に基づく表記</a>
+              </div>
+            )}
 
             <div className="mt-10 border-t border-line">
               <Accordion title="商品説明" defaultOpen>
@@ -611,7 +622,7 @@ function SearchResults({
                 {CATEGORY_LABELS[p.category]}・{p.nameJa}
               </span>
             </span>
-            <span className="shrink-0 text-[12px] tabular-nums">{saleStatus(p)}</span>
+            <span className="shrink-0 text-[12px] tabular-nums">{catalogLabel(p)}</span>
           </a>
         </li>
       ))}
@@ -1009,7 +1020,7 @@ function HomePage({ category }: { category: Category | null }) {
         <SectionHeading eyebrow="Guide" title="ご利用ガイド" />
         <div className="mt-8 border-t border-line">
           <Accordion title="送料・配送" defaultOpen>
-            {SHOP.order ? '送料と発送予定は販売ページでご確認ください。' : SHOP.shippingNote}
+            {SHOP.order ? SHOP.order.shippingNote || '送料と発送予定は販売ページでご確認ください。' : SHOP.shippingNote}
           </Accordion>
           <Accordion title="返品・交換">
             {SHOP.order

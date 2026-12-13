@@ -12,7 +12,14 @@ function publicUrl(value: string | undefined): string | undefined {
 const orderUrl = publicUrl(import.meta.env.VITE_FOCUS_TEE_ORDER_URL)
 const legalUrl = publicUrl(import.meta.env.VITE_FOCUS_LEGAL_URL)
 const storePrivacyUrl = publicUrl(import.meta.env.VITE_FOCUS_STORE_PRIVACY_URL)
-const order = orderUrl && legalUrl && storePrivacyUrl ? { url: orderUrl, legalUrl, privacyUrl: storePrivacyUrl } : null
+const priceYen = Number(import.meta.env.VITE_FOCUS_TEE_PRICE_YEN)
+const order = orderUrl && legalUrl && storePrivacyUrl ? {
+  url: orderUrl,
+  legalUrl,
+  privacyUrl: storePrivacyUrl,
+  priceYen: Number.isSafeInteger(priceYen) && priceYen > 0 ? priceYen : undefined,
+  shippingNote: import.meta.env.VITE_FOCUS_TEE_SHIPPING_NOTE?.trim(),
+} : null
 
 export const SHOP = {
   brandName: 'FOCUS',
